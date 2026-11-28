@@ -1,0 +1,238 @@
+.typing-page {
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+.typing-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: var(--space-5);
+}
+
+.duration-group {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.duration-group legend {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--muted);
+  padding: 0;
+  margin-bottom: var(--space-2);
+}
+
+.duration-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.duration-option {
+  min-height: var(--tap-min);
+  min-width: var(--tap-min);
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-w) solid var(--border-strong);
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.duration-option:hover {
+  background: var(--surface);
+}
+
+.duration-option[aria-pressed='true'] {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+.typing-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  color: var(--muted);
+  border-block: var(--border-w) solid var(--border);
+  padding-block: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.typing-status strong {
+  color: var(--text);
+}
+
+.typing-area {
+  position: relative;
+  border: var(--border-w) solid var(--border);
+  background: var(--surface);
+  padding: var(--space-5);
+  min-height: 9rem;
+  cursor: text;
+}
+
+.typing-area--focus {
+  border-color: var(--border-strong);
+}
+
+.typing-area:focus-within {
+  outline: var(--focus-w) solid var(--text);
+  outline-offset: 2px;
+}
+
+.typing-text {
+  font-family: var(--font-mono);
+  font-size: clamp(1.0625rem, 2.5vw, 1.375rem);
+  line-height: 1.9;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  user-select: none;
+}
+
+.ch {
+  position: relative;
+  border-radius: 0;
+}
+
+.ch-correct {
+  color: var(--text);
+}
+
+.ch-pending {
+  color: var(--muted);
+}
+
+.ch-incorrect {
+  color: var(--error);
+  background: color-mix(in srgb, var(--error) 18%, transparent);
+  text-decoration: underline;
+  text-decoration-color: var(--error);
+}
+
+.ch-current {
+  color: var(--text);
+  box-shadow: inset 2px 0 0 0 var(--text);
+  background: color-mix(in srgb, var(--text) 12%, transparent);
+}
+
+.ch-flagged::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: var(--error);
+}
+
+.typing-input-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+  opacity: 0;
+}
+
+.typing-hint {
+  margin-top: var(--space-3);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-block: var(--space-5);
+}
+
+@media (min-width: 640px) {
+  .result-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.stat {
+  border: var(--border-w) solid var(--border);
+  background: var(--surface);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.stat__label {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.stat__value {
+  font-family: var(--font-mono);
+  font-size: clamp(1.25rem, 4vw, 1.75rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+@media (max-width: 480px) {
+  .typing-area {
+    padding: var(--space-4);
+  }
+
+  .typing-controls {
+    align-items: stretch;
+  }
+
+  .duration-options {
+    width: 100%;
+  }
+
+  .duration-option {
+    flex: 1 1 auto;
+  }
+}
+
+/* Fokus desktop/laptop: area mengetik lebih besar dan lega. */
+@media (min-width: 1024px) {
+  .typing-area {
+    padding: var(--space-6);
+    min-height: 11rem;
+  }
+
+  .typing-text {
+    font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  }
+
+  .typing-status {
+    font-size: 1rem;
+  }
+
+  .stat__value {
+    font-size: 2rem;
+  }
+}
