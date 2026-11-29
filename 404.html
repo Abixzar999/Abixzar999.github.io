@@ -10,7 +10,7 @@
       var path = window.location.pathname;
       // Don't redirect for root or actual files
       if (path !== '/' && !path.match(/\.(html|js|css|svg|png|jpg|jpeg|gif|ico|woff|woff2)$/)) {
-        window.location.replace('/?' + path.slice(1) + window.location.search + window.location.hash);
+        window.location.replace('/?/' + path.slice(1) + window.location.search + window.location.hash);
       }
     })();
   </script>
