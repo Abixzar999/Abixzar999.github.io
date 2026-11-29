@@ -4,18 +4,15 @@
   <meta charset="utf-8">
   <title>Redirecting...</title>
   <script>
-    // Single Page Apps for GitHub Pages
-    // https://github.com/rafgraph/spa-github-pages
-    (function(l) {
-      if (l.search[1] === '/') {
-        var decoded = l.search.slice(1).split('&').map(function(s) {
-          return s.replace(/~and~/g, '&')
-        }).join('?');
-        window.history.replaceState(null, null,
-          l.pathname.slice(0, -1) + decoded + l.hash
-        );
+    // SPA redirect for GitHub Pages
+    // Redirects /riwayat -> /?/riwayat, then index.html restores clean URL
+    (function() {
+      var path = window.location.pathname;
+      // Don't redirect for root or actual files
+      if (path !== '/' && !path.match(/\.(html|js|css|svg|png|jpg|jpeg|gif|ico|woff|woff2)$/)) {
+        window.location.replace('/?' + path.slice(1) + window.location.search + window.location.hash);
       }
-    }(window.location))
+    })();
   </script>
 </head>
 <body>
