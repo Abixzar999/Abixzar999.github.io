@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tes Mengetik | KETIKNUSA</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#0f0f0e;--ink:#e9e7df;--dim:#8c8a82;--line:#2b2a27;--bad:#ff8a78;--done:#6e6c65;--fs:clamp(18px,2.3vw,28px);color-scheme:dark;box-sizing:border-box}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f3f1ea;--ink:#1d1c19;--dim:#5f5d55;--line:#d6d3c8;--bad:#b42318;--done:#8f8c80;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f3f1ea;--ink:#1d1c19;--dim:#5f5d55;--line:#d6d3c8;--bad:#b42318;--done:#8f8c80;color-scheme:light}
+:root[data-theme="warm"]{--bg:#16130e;--ink:#eadfc6;--dim:#968c76;--line:#2f2a20;--bad:#ff8f73;--done:#716852;color-scheme:dark}
+:root[data-theme="dark"]{--bg:#0f0f0e;--ink:#e9e7df;--dim:#8c8a82;--line:#2b2a27;--bad:#ff8a78;--done:#6e6c65;color-scheme:dark}
+[hidden]{display:none!important}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+.mono,button,pre{font-family:"JetBrains Mono",ui-monospace,monospace}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.75}
+header,h1,.desc,.row,.hint,.set,.kbd,canvas{transition:opacity .2s}
+header,main{position:relative;z-index:1}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px clamp(16px,5vw,64px);border-bottom:1px solid var(--line);padding-top:calc(20px + env(safe-area-inset-top,0px))}
+.logo{font-weight:700;letter-spacing:.2em;font-size:15px}
+nav{display:flex;gap:6px}nav a{color:var(--ink);text-decoration:none;font-size:14px;padding:9px 12px;border:1px solid transparent}nav a.on{border-color:var(--ink)}
+main{max-width:1000px;margin:0 auto;padding:clamp(28px,6vw,64px) clamp(16px,4vw,28px) 80px}
+h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.03em;margin:0 0 10px;font-weight:700}
+.desc{color:var(--dim);font-size:13px;line-height:1.6;max-width:78ch;margin:0 0 18px}
+.row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.lbl{color:var(--dim);font-size:12px;margin-bottom:8px}
+.durs{display:flex;gap:8px;flex-wrap:wrap}
+button{font-size:14px;color:var(--ink);background:transparent;border:1px solid var(--line);padding:11px 16px;cursor:pointer}
+button:hover{border-color:var(--ink)}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.stats{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--dim);font-size:13px;padding:16px 0;border-bottom:1px solid var(--line)}
+.stats b{color:var(--ink);font-weight:500}
+.bar{color:var(--dim);font-size:13px;padding:12px 0 0;white-space:pre}
+.box{position:relative;margin:18px auto 0;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent);padding:clamp(18px,3vw,36px);font:var(--fs)/1.9 "JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:none;letter-spacing:.02em;max-width:calc(68ch + 2*clamp(18px,3vw,36px) + 2px)}
+.box:focus-within{border-color:var(--dim)}
+.box::before,.box::after{content:"+";position:absolute;font:14px "JetBrains Mono",monospace;color:var(--dim);background:var(--bg);line-height:1}
+.box::before{left:-6px;top:-7px}.box::after{right:-6px;bottom:-7px}
+.win{overflow:hidden;height:calc(var(--fs)*5.7)}
+#t{position:relative;color:var(--ink);word-break:break-word;outline:none}
+#t .ok{color:var(--done)}#t .bad{color:var(--bad);text-decoration:underline;text-decoration-thickness:2px}
+#t .cw{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+#t .cur{background:color-mix(in srgb,var(--ink) 20%,transparent);box-shadow:inset 0 -3px 0 var(--ink)}
+.hint{color:var(--dim);font-size:12px;margin-top:14px}
+.res{display:none;margin-top:18px;border:1px solid var(--ink);padding:clamp(18px,3vw,30px);background:var(--bg)}
+.res.on{display:block}
+.rh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--dim);font-size:13px;margin-bottom:20px}
+.rg{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,4vw,56px);align-items:end}
+.big b{display:block;font:700 clamp(64px,13vw,120px)/.9 Inter,sans-serif;letter-spacing:-.05em}
+.big small{color:var(--dim);font-size:13px}
+.res dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}
+.res dt{color:var(--dim);font-size:12px}.res dd{margin:2px 0 0;font-size:20px}
+.chart{margin-top:24px}.chart svg{width:100%;height:auto;display:block;touch-action:pan-y}.ct{fill:var(--dim);font:11px JetBrains Mono,monospace}.cb{fill:var(--ink)}.cg{stroke:var(--line);stroke-dasharray:3 4}.cavg{stroke:var(--dim);stroke-dasharray:6 4}.cl{fill:none;stroke:var(--ink);stroke-width:2}.ca{fill:var(--ink);opacity:.08}.cerr{stroke:var(--bad);stroke-width:2}.cd{fill:var(--ink)}.cleg{color:var(--dim);font-size:12px;margin:8px 0 0}
+.rn{color:var(--dim);font-size:13px;line-height:1.6;margin:16px 0 0;max-width:70ch}
+.rbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+@media (max-width:560px){.rg{grid-template-columns:1fr}}
+.kbd{margin-top:40px}.nxt{font-size:13px;color:var(--dim);text-align:center;min-height:1.4em;margin:0 0 6px}
+.kb{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
+.kb rect{fill:none;stroke:var(--line);stroke-width:1.5}.kb text{fill:var(--dim);font:13px JetBrains Mono,monospace;text-anchor:middle;dominant-baseline:central}
+.kb .p rect{fill:var(--ink);stroke:var(--ink)}.kb .p text{fill:var(--bg)}.kb .nx rect{stroke:var(--ink);stroke-dasharray:3 3}
+.pm{fill:var(--bg);stroke:var(--dim);stroke-width:1.5}
+.fo{stroke:var(--dim)}.fi{stroke:var(--bg);stroke-opacity:.82}.fo.a{stroke:var(--ink)}.fi.a{stroke:color-mix(in srgb,var(--ink) 40%,var(--bg))}
+.set{margin-top:18px;border-top:1px solid var(--line);padding-top:12px;font-size:13px}
+.set summary{cursor:pointer;color:var(--dim);list-style:none;padding:6px 0}.set summary::-webkit-details-marker{display:none}
+.set summary::before{content:"+ "}.set[open] summary::before{content:"- "}
+.set summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 28px;margin:14px 0}
+.opts{display:flex;gap:6px;flex-wrap:wrap}.sg button{padding:8px 12px;font-size:13px}
+.tips{margin:6px 0 0;padding-left:18px;color:var(--dim);line-height:1.7;max-width:72ch}
+body.typing header,body.typing h1,body.typing .desc,body.typing .row,body.typing .hint,body.typing .set{opacity:.3}
+body.typing .kbd{opacity:.65}body.typing canvas{opacity:.25}
+body.typing header:hover,body.typing .row:hover,body.typing .set:hover{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<canvas id="c" aria-hidden="true"></canvas>
+<header><span class="logo mono">KETIKNUSA</span><nav><a href="/">Beranda</a><a class="on" href="/tes">Tes Mengetik</a><a href="/riwayat">Riwayat</a></nav></header>
+<main>
+<h1>Tes Mengetik</h1>
+<p class="desc mono">Teks Bahasa Indonesia. Timer mulai saat karakter pertama diketik. Spasi dihitung, Backspace boleh dipakai, kesalahan tetap dilacak.</p>
+<div class="row"><div><div class="lbl mono">Durasi</div><div class="durs" id="d"></div></div><button id="rs">Restart</button></div>
+<div class="stats mono"><span>Sisa waktu: <b id="l">30</b> dtk</span><span>Diketik: <b id="p">0</b> / <span id="n">0</span></span><span>Kesalahan: <b id="e">0</b></span></div>
+<div class="bar" id="bar" aria-hidden="true"></div>
+<div class="box"><div class="win" id="w"><div id="t" tabindex="0" aria-label="Teks yang diketik"></div></div></div>
+<p class="hint mono" id="h">Tekan tombol apa pun di keyboard untuk mulai. Esc untuk mengulang.</p>
+<details class="set mono" id="set"><summary>Kenyamanan mata</summary>
+<div class="sg">
+<div><div class="lbl">Ukuran huruf</div><div class="opts"><button data-k="fs" data-v="-1" aria-label="Perkecil huruf">A-</button><button data-k="fs" data-v="1" aria-label="Perbesar huruf">A+</button><span id="fsv" style="align-self:center;color:var(--dim)"></span></div></div>
+<div><div class="lbl">Tema</div><div class="opts"><button data-k="th" data-v="auto" aria-pressed="false">Otomatis</button><button data-k="th" data-v="dark" aria-pressed="false">Gelap</button><button data-k="th" data-v="warm" aria-pressed="false">Hangat</button><button data-k="th" data-v="light" aria-pressed="false">Terang</button></div></div>
+<div><div class="lbl">Mode fokus (redupkan sekitar saat mengetik)</div><div class="opts"><button data-k="fk" data-v="1" aria-pressed="false">Aktif</button><button data-k="fk" data-v="0" aria-pressed="false">Mati</button></div></div>
+<div><div class="lbl">Keyboard layar</div><div class="opts"><button data-k="kb" data-v="1" aria-pressed="false">Tampil</button><button data-k="kb" data-v="0" aria-pressed="false">Sembunyi</button></div></div>
+<div><div class="lbl">Peta latar</div><div class="opts"><button data-k="mp" data-v="1" aria-pressed="false">Tampil</button><button data-k="mp" data-v="0" aria-pressed="false">Sembunyi</button></div></div>
+</div>
+<ul class="tips">
+<li>Jaga jarak layar kira-kira sepanjang lengan, dengan bagian atas layar sejajar atau sedikit di bawah mata.</li>
+<li>Kurangi silau dari jendela atau lampu, dan hindari mengetik di ruangan yang terlalu gelap.</li>
+<li>Ingat berkedip. Saat menatap layar kita jadi jarang berkedip, dan mata mudah kering.</li>
+<li>Aturan 20-20-20: tiap 20 menit, lihat sesuatu yang jauh selama 20 detik. Bukti ilmiahnya masih terbatas, tetapi dokter mata menyarankannya.</li>
+<li>Tema Hangat murni soal selera. Belum ada bukti kuat bahwa cahaya biru dari layar yang membuat mata lelah.</li>
+<li>Kalau mata sering perih atau buram padahal sudah istirahat, periksakan ke dokter mata.</li>
+</ul></details>
+<section class="res mono" id="r" role="status" aria-live="polite">
+<div class="rh"><span>Hasil tes</span><span id="rl"></span></div>
+<div class="rg"><div class="big"><b id="rw">0</b><small>WPM</small></div>
+<dl><div><dt>Akurasi</dt><dd id="va"></dd></div><div><dt>Salah</dt><dd id="ve"></dd></div><div><dt>Waktu</dt><dd id="vt"></dd></div><div><dt>Karakter benar</dt><dd id="vc"></dd></div></dl></div>
+<div class="chart" id="rch"></div>
+<p class="rn" id="rn"></p>
+<div class="rbtn"><button id="b1">Coba lagi</button><button id="b2">Teks baru</button><button id="b3">Salin hasil</button></div>
+</section>
+<div class="kbd" id="kbd"><p class="nxt mono" id="nx"></p><div id="kb"></div></div>
+</main>
+<script>
+const D="883000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000798766551000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000389999996000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000049888888300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000004898889700000000000000000000000000000000100000000000000000000000046666300000000000000000000000000000130000000000000000000000000000000000000000000000000488888861000000000000000000000000000001600000000000000000000000399999820000000000000000000000000000000000000000000000000000000000000000000000000000000015988997300000000000000000000000000000200000000000000000000000498888530000000000000000000000001100000000000000000000000000000000000000000000000000000000598889961000000000000000000000000000000000000000000000000000498889400000000000000000000000000100000000000000000000000000000000000000000000000000010000169888898200000000000000000000000000000000000000000000000000698889710000000000000000000000000000000000000000000000000000000000000000000000000000024100018988889610000000000000000000000000000000000000000000000003898888950000000000000000000000000000000000000000000000000000000000000000000000000000001300006898889850100000000000000000000000000000000000000000000017988888894000000000000000000000000000000000530000000000000000000000000000000000000000000000100269888885552100000000000000000000000010000000000000000059888888982000000000000000000000000000000012410000000000000000000000000000000000000000000000000006988999886300000000000000000000000172000000000000000398888888983000000000000000000000010000000053000000000000000000000000000000000000000000000000320003988888988653000000000000000000000596000000004520023798888888898400000000000000000000360000000195350000000000000000000000000000000000000000000000372001898888889973110012300000000000001799600000159986589988888888888971000002752100000003850000000373860000000000000000000000000000000000000000000000046000598888888984420001200000000000002898963676798899998888888888984563000136998886454358500000000137610000000000000000000000000000000000000000000000002000399888888898743100000000000000002898899999988888888888888888930000000676765776789997100000000177640000000000000000000000000000000000000000000000000000158888888888779600000000000000000698888888888888888888888889710000003710100000013321000000000063130000000000000000000000000000000000000000000000000010003898888888898300110000000000000288888888888888888888888889600000005400000000000000000000000053000000034410000000000000000000000000000000000000000010000598888888895001210000000000000389888888888888888888888889500000005300000000000000000000001343000000034410155200000000000000000000000000000000000000000069888888897001200000000000000158988888888888888888888899500000005400000011362000000000001553100000000013699853300001310000000000000000000000000005100028888888888532000000000000000025998888888888888888888886000000058840037678342000000000000010000000005369988999920110261000000000000000000000000007500006988888889998100000000000000011598888888888888888889841000000189993289995341000000000000130000000003678888888950000000000000000000000000000000002600003988888888898100342000000000000398888888888888888898400000000289888889840222001210000000374000000100112698888940000222100363100000000000000000000001000698888888888402895000000000000598888888888888888898200000000288888975100000004643231000000000003620000499999930000023414999852000000000000000000003000598888888889832267000000000000288888988888888888889500000000698889985000000000000021000000000000100000045554530000001357888998621000000000000000000100179888888889767528620012000000189899888898888888898300000002798997899400000000000000000000000000000000010242563100005999888889988752000000000000000120017988888888899944830049400000057876698889888888886100000006989850499820000000000000000000332342000000267898887200059888888888889998000000000000000021003998888888988982110036300000000210599836999988884000000006989820498970000000000013551004898998850000015997689600489888888888888888000000000000000000000389888888888971000000000000000000343300433799975100000003689940798950000000000028996003432423794000000695898966898888888888888898000000000000000000000028988888888960000000000000000000000000000598525100000000059940389961000000000002662002100000033000000782378899888888888888888898000000000000000000000004898888888960000000000000000000000000000341001000000000028820027998430000000000000000000000000000000440023699998888888888888898000000000000000000000000389888888960000000000000000000000000000000000000000000028920007975420000000000000000000000000000000000000157789998888888888898000000000000000000000000027988888970000000000000000000000000000000000000000000039930006712530000000000000000000000000000000000000000024789988888888898000000000000000000000000001589888960000000000000000000000000000000000000000000059820001227500000000000000000000000000000000000000000000024799888888898000000000000000000000000000049999950000000000000000000000000000000000000000000079920000336730000000000000000000000000000000000000000000000158988888898000000000000000000000000000005676750000000000000000000000000000000000000000000046420000103610000000000000000000000000000000110002100000000004888888898000000000000000000000000000000310132101100000000000000000000000000000000000000000010000000000000000000000000000000000000001200006300000000000798888897000000000000000000000000000000000028777732200000000000000000000000000000000000000021000000000000000000000000000000000000000000026400000000000598888897000000000000000000000000000000000169999999830000002510000000000000000000000000000000000000000000000000000000000000000000000000045100000000000179888896000000000000000000000000000000000356888888974311216977532122210000000000000000000000000000000000000000000000000000000000000000042000000000000048998895000000000000000000000000000000000000399998899988888899998478610000000000000000000001000000000000000000000000000000000000000000000000000000000047679888000000000000000000000000000000000000145689999999998888889511000000000000000000000000000000000000000000000000000000000053000000000000000000001346788889000000000000000000000000000000000000000014654556899988888854553000000000000000000000000000000000000025520000000011000271000000000000000000006986999888000000000000000000000000000000000000000000000000257899899999997112000000012000000000000000110000110023100000000011000210000000000000000000049975766998000000000000000000000000000000000000000000000000001233235534795379603610236555100365300102445232440000000000000000000000000000000000000000056630000588000000000000000000000000000000000000000000000000000000000000134126217827965686224899976744212010000000000000000000000000000000000000000000000000000059000000000000000000000000000000000000000000000000000000000000000001013238754221001122332210000000110000000000000000000000000000000000000000000000000016000000000000000000000000000000000000000000000000000000000000000000000001000000001000000000000002760000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001688620000000000477940000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000236983000000000799500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000476000000002774000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000200012200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100251000000000000000000000000000000000000000000000000000000000",MW=150,MH=54;
+const texts=["Belajar mengetik bukan tentang membalap dengan orang lain. Fokus pada posisi jari, ketenangan, dan ketelitian. Kecepatan akan datang sendiri setelah akurasi terbentuk.","Dari Sabang sampai Merauke berjajar pulau-pulau. Ketik dengan tenang, satu huruf demi satu huruf, sampai seluruh Nusantara terisi.","Jari yang terbiasa akan bergerak sendiri. Pelan dulu, rapi dulu, cepat belakangan."];
+const $=id=>document.getElementById(id);
+let dur=30,ti=0,text=texts[0],pos=0,err=0,typed=0,start=0,timer=0,done=false,marks=[],left=30;
+$("d").innerHTML=[15,30,60,120].map(s=>"<button data-s=\""+s+"\" aria-pressed=\""+(s==30)+"\">"+s+" dtk</button>").join("");
+function bar(){const n=Math.round(left/dur*24);$("bar").textContent="["+"#".repeat(n)+"-".repeat(24-n)+"]"}
+function render(){
+ const ws=text.lastIndexOf(" ",pos-1)+1,we=(q=>q<0?text.length:q)(text.indexOf(" ",pos));
+ $("t").innerHTML=[...text].map((ch,i)=>{const s=i<pos?(marks[i]?"ok":"bad"):"";return"<span class=\""+s+(i>=ws&&i<we?" cw":"")+(i===pos&&!done?" cur":"")+"\">"+(ch===" "&&s==="bad"?"\u00b7":ch)+"</span>"}).join("");
+ const cu=$("t").children[Math.min(pos,text.length-1)],lh=parseFloat(getComputedStyle($("t")).lineHeight)||40;
+ if(cu)$("w").scrollTop=Math.max(0,(Math.floor(cu.offsetTop/lh)-1)*lh);
+ $("l").textContent=Math.ceil(left);$("p").textContent=pos;$("n").textContent=text.length;$("e").textContent=err;bar();nextKey()}
+function reset(next){clearInterval(timer);if(next){ti=(ti+1)%texts.length;text=texts[ti]}
+ pos=err=typed=start=0;done=false;marks=[];hist=[];lastSec=0;prevOk=0;ec={};et=[];left=dur;$("r").classList.remove("on");$("h").style.display="";render();lastPb=-1;draw(0);document.body.classList.remove("typing")}
+let hist=[],lastSec=0,prevOk=0,ec={},et=[],lastRes="",sess=0;
+function drawChart(el,wpm){
+ const W=640,Ht=230,L=46,Rr=14,T=16,B=40,pw=W-L-Rr,ph=Ht-T-B;
+ const raw=hist.length?hist.map(v=>Math.max(0,v)):[wpm];
+ const sm=raw.map((v,i)=>{const a=raw.slice(Math.max(0,i-2),i+1);return a.reduce((x,y)=>x+y,0)/a.length});
+ const n=sm.length,ymax=Math.max(20,Math.ceil(Math.max(...sm,wpm)*1.15/10)*10);
+ const X=i=>L+(n>1?i/(n-1):.5)*pw,Y=v=>T+ph-(v/ymax)*ph,tx=t=>L+Math.min(1,t/Math.max(el,1))*pw;
+ let d='M'+X(0)+','+Y(sm[0]);for(let i=1;i<n;i++)d+='H'+X(i)+'V'+Y(sm[i]);
+ let g='';for(let k=0;k<=4;k++){const y=T+ph*k/4;g+='<line class="cg" x1="'+L+'" x2="'+(W-Rr)+'" y1="'+y+'" y2="'+y+'"/><text class="ct" x="'+(L-8)+'" y="'+(y+4)+'" text-anchor="end">'+Math.round(ymax*(1-k/4))+'</text>'}
+ const ts=[0,Math.round(el/2),Math.round(el)];
+ const xl=ts.map((t,k)=>'<text class="ct" x="'+tx(t)+'" y="'+(Ht-B+18)+'" text-anchor="'+(k===0?'start':k===2?'end':'middle')+'">'+t+' dtk</text>').join('');
+ const er=et.map(t=>'<line class="cerr" x1="'+tx(t)+'" x2="'+tx(t)+'" y1="'+(T+ph-9)+'" y2="'+(T+ph)+'"/>').join('');
+ const av='<line class="cavg" x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(wpm)+'" y2="'+Y(wpm)+'"/><text class="ct" x="'+(W-Rr)+'" y="'+(Y(wpm)-6)+'" text-anchor="end">rata-rata '+wpm+'</text>';
+ $('rch').innerHTML='<svg viewBox="0 0 '+W+' '+Ht+'" role="img" aria-label="Grafik kecepatan mengetik per detik">'+g+'<path class="ca" d="'+d+'V'+(T+ph)+'H'+X(0)+'Z"/>'+av+'<path class="cl" d="'+d+'"/>'+er+xl+'<g id="cx" style="display:none"><line class="cg" id="cxl" y1="'+T+'" y2="'+(T+ph)+'"/><rect class="cd" id="cxd" width="8" height="8"/><text class="ct cb" id="cxt" y="'+(T+12)+'"></text></g><rect id="cov" x="'+L+'" y="'+T+'" width="'+pw+'" height="'+ph+'" fill="transparent"/></svg><p class="cleg">&mdash; kecepatan &nbsp; - - rata-rata &nbsp; | salah ketik</p>';
+ const ov=$('cov');
+ ov.onpointermove=e=>{const r=ov.ownerSVGElement.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,i=Math.max(0,Math.min(n-1,Math.round((x-L)/pw*(n-1)))),px=X(i),py=Y(sm[i]),t=$('cxt');
+  $('cx').style.display='';$('cxl').setAttribute('x1',px);$('cxl').setAttribute('x2',px);$('cxd').setAttribute('x',px-4);$('cxd').setAttribute('y',py-4);
+  t.textContent='dtk '+(i+1)+': '+Math.round(sm[i])+' WPM';t.setAttribute('x',px>W/2?px-8:px+8);t.setAttribute('text-anchor',px>W/2?'end':'start')};
+ ov.onpointerleave=()=>{$('cx').style.display='none'}}
+function finish(){clearInterval(timer);done=true;document.body.classList.remove("typing");
+ const el=Math.min(dur,(performance.now()-start)/1000),mins=Math.max(el/60,.0001),ok=marks.filter(Boolean).length,wpm=Math.round(ok/5/mins),acc=typed?Math.round((typed-err)/typed*100):100;
+ const lv=wpm<20?"Pemula":wpm<35?"Berkembang":wpm<50?"Cakap":wpm<70?"Mahir":"Sangat cepat";
+ $("rl").textContent="Level: "+lv;$("rw").textContent=wpm;$("va").textContent=acc+"%";$("ve").textContent=err;$("vt").textContent=Math.round(el)+" dtk";$("vc").textContent=ok+" / "+text.length;
+ drawChart(el,wpm);
+ const top=Object.entries(ec).sort((a,b)=>b[1]-a[1]).slice(0,3).map(e=>(e[0]===" "?"spasi":e[0])+" ("+e[1]+"x)");
+ $("rn").textContent=(acc<90?"Akurasi masih di bawah 90%. Pelankan ritme dan fokus pada ketepatan dulu, kecepatan akan menyusul. ":acc<97?"Akurasi cukup baik. Rapikan sedikit lagi sebelum menaikkan kecepatan. ":"Akurasi sangat baik. Sekarang boleh pelan-pelan menaikkan kecepatan. ")+(err?"Tombol yang paling sering salah: "+top.join(", ")+".":"Tanpa satu pun salah ketik.");
+ lastRes="KETIKNUSA: "+wpm+" WPM, akurasi "+acc+"%, salah "+err+", durasi "+dur+" dtk";
+ sess+=el;if(sess>=1200)$("rn").textContent+=" Kamu sudah mengetik sekitar "+Math.round(sess/60)+" menit. Istirahatkan matamu: lihat sesuatu yang jauh selama 20 detik.";
+ $("r").classList.add("on");$("h").style.display="none";render();
+ $("r").scrollIntoView({block:"nearest",behavior:reduce?"auto":"smooth"})}
+$("b1").onclick=()=>reset(false);$("b2").onclick=()=>reset(true);
+$("b3").onclick=()=>{const b=$("b3");try{navigator.clipboard.writeText(lastRes).then(()=>{b.textContent="Tersalin";setTimeout(()=>b.textContent="Salin hasil",1500)}).catch(()=>{})}catch(e){}};
+function tick(){const el=(performance.now()-start)/1000;left=Math.max(0,dur-el);
+ const sec=Math.floor(el);while(lastSec<sec&&lastSec<dur){lastSec++;const n=marks.filter(Boolean).length;hist.push((n-prevOk)*12);prevOk=n}
+ if(left<=0){left=0;finish()}else{$("l").textContent=Math.ceil(left);bar()}}
+$("d").onclick=e=>{const s=e.target.dataset.s;if(!s)return;dur=+s;[...$("d").children].forEach(b=>b.setAttribute("aria-pressed",b===e.target));e.target.blur();reset(false)};
+$("rs").onclick=e=>{e.target.blur();reset(true)};
+addEventListener("keydown",ev=>{
+ if(ev.metaKey||ev.ctrlKey||ev.altKey)return;
+ if(ev.key==="Escape"){reset(false);return}
+ if(done)return;
+ if(ev.key==="Backspace"){if(pos>0){pos--;marks.length=pos;render()}ev.preventDefault();return}
+ if(ev.key.length!==1)return;ev.preventDefault();
+ if(!start){start=performance.now();timer=setInterval(tick,100);if(S.fk)document.body.classList.add("typing")}
+ press(ev.key);const ok=ev.key===text[pos];marks[pos]=ok;typed++;if(!ok){err++;et.push((performance.now()-start)/1000);ec[text[pos]]=(ec[text[pos]]||0)+1}pos++;
+ if(pos>=text.length)finish();else render();
+ const pb=Math.floor(pos/text.length*40);if(pb!==lastPb){lastPb=pb;draw(0)}});
+/* peta piksel di latar: terisi dari barat ke timur seiring progres */
+const c=$("c"),x=c.getContext("2d"),reduce=true;
+let cw,ch,cell,cols,rows,mc,mr,ox,oy,rip=[];
+function size(){const dpr=Math.min(devicePixelRatio||1,2);cw=innerWidth;ch=innerHeight;c.width=cw*dpr;c.height=ch*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+ cell=cw<600?10:15;cols=Math.ceil(cw/cell);rows=Math.ceil(ch/cell);mc=Math.round(cols*(cw<600?1.6:.96));mr=Math.round(mc*MH/MW);ox=Math.round((cols-mc)/2);oy=Math.round((rows-mr)/2);if(reduce)draw(0)}
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function draw(t){
+ x.clearRect(0,0,cw,ch);x.fillStyle=css("--ink");rip=rip.filter(r=>t-r.t<1600);const prog=pos/text.length;
+ for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+  let v=0;const mi=i-ox,mj=j-oy;
+  if(mi>=0&&mj>=0&&mi<mc&&mj<mr)v=+D[Math.floor(mj/mr*MH)*MW+Math.floor(mi/mc*MW)]/9;
+  let hot=0;for(const r of rip){const k=(t-r.t)/1600,d=Math.hypot(i-r.i,j-r.j),g=Math.abs(d-k*50);if(g<4)hot=Math.max(hot,(1-g/4)*(1-k))}
+  if(v>.42){x.globalAlpha=Math.min(1,.07+(mi/mc<prog?.1:0)+hot*.7);x.fillRect(i*cell+1,j*cell+1,cell-2,cell-2)}
+  else{x.globalAlpha=.05+hot*.4;x.fillRect(i*cell+cell/2-1,j*cell+cell/2-1,2,2)}}
+ x.globalAlpha=1}
+const loop=t=>{draw(t);requestAnimationFrame(loop)};
+/* keyboard + tangan (tangan dari bawah, jari menunjuk ke atas) */
+const NS='http://www.w3.org/2000/svg',KR=[['1234567890-',0],['QWERTYUIOP',.5],['ASDFGHJKL;',.75],['ZXCVBNM,.',1.25]],U=54,KS=48,X0=30,Y0=20;
+const FN=['kelingking kiri','jari manis kiri','jari tengah kiri','telunjuk kiri','telunjuk kanan','jari tengah kanan','jari manis kanan','kelingking kanan','jempol kiri','jempol kanan'];
+const FM={},keys={};['1QAZ','2WSX','3EDC','4RFV5TGB','6YHN7UJM','8IK,','9OL.','0P;-'].forEach((g,i)=>[...g].forEach(q=>FM[q]=i));
+const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 690 430');svg.setAttribute('class','kb');svg.setAttribute('aria-hidden','true');
+const E=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+const gk=E('g',{}),gp=E('g',{}),gf=E('g',{});
+function mk(id,x,y,w,label){const g=E('g',{},gk);E('rect',{x:x,y:y,width:w,height:KS,rx:6},g);E('text',{x:x+w/2,y:y+KS/2},g).textContent=label;keys[id]={g:g,cx:x+w/2,cy:y+KS/2}}
+KR.forEach((r,ri)=>[...r[0]].forEach((q,i)=>mk(q,X0+(r[1]+i)*U,Y0+ri*U,KS,q)));
+mk('SL',X0,Y0+3*U,1.25*U-6,'shift');mk('SR',X0+10.25*U,Y0+3*U,1.5*U-6,'shift');mk(' ',X0+2.75*U,Y0+4*U,6*U-6,'spasi');
+const HK=['A','S','D','F','J','K','L',';'],KY=[130,140,146,138,138,146,140,130],F=[],sp=keys[' '];
+HK.forEach((q,i)=>{const k=keys[q];F.push({kx:k.cx,ky:k.cy+KY[i],hx:k.cx,hy:k.cy,tx:k.cx,ty:k.cy,cx:k.cx,cy:k.cy,h:i<4?0:1})});
+[[keys.F.cx+20,sp.cy+78,sp.cx-70,0],[keys.J.cx-20,sp.cy+78,sp.cx+70,1]].forEach(a=>F.push({kx:a[0],ky:a[1],hx:a[2],hy:sp.cy,tx:a[2],ty:sp.cy,cx:a[2],cy:sp.cy,h:a[3]}));
+const pp=(xl,xr,yt)=>'M'+xl+','+(yt+28)+'Q'+xl+','+yt+' '+(xl+28)+','+yt+'L'+(xr-28)+','+yt+'Q'+xr+','+yt+' '+xr+','+(yt+28)+'L'+xr+','+(yt+110)+'Q'+xr+','+(yt+150)+' '+(xr-22)+','+(yt+160)+'L'+(xr-22)+',520L'+(xl+22)+',520L'+(xl+22)+','+(yt+160)+'Q'+xl+','+(yt+150)+' '+xl+','+(yt+110)+'Z';
+const hg=[E('g',{},gp),E('g',{},gp)],H=[{ox:0,oy:0,tx:0,ty:0},{ox:0,oy:0,tx:0,ty:0}];
+E('path',{class:'pm',d:pp(F[0].kx-22,F[3].kx+30,286)},hg[0]);
+E('path',{class:'pm',d:pp(F[4].kx-30,F[7].kx+22,286)},hg[1]);
+const WS=[.8,.92,1,.96,.96,1,.92,.8,1.2,1.2];
+F.forEach((f,j)=>{f.w=WS[j]*20;f.o=[0,1].map(n=>E('line',{'stroke-linecap':'round','stroke-width':f.w*(n?.86:1)+5},gf));f.i=[0,1].map(n=>E('line',{'stroke-linecap':'round','stroke-width':f.w*(n?.86:1)},gf));f.on=0});
+function paint(f){const h=H[f.h],kx=f.kx+h.ox,ky=f.ky+h.oy,mx=(kx+f.cx)/2,my=(ky+f.cy)/2,P=[[kx,ky,mx,my],[mx,my,f.cx,f.cy]];
+ [f.o,f.i].forEach(g=>g.forEach((e,n)=>{e.setAttribute('x1',P[n][0]);e.setAttribute('y1',P[n][1]);e.setAttribute('x2',P[n][2]);e.setAttribute('y2',P[n][3])}));
+ const c=f.on?'a':'';f.o.forEach(e=>e.setAttribute('class','fo '+c));f.i.forEach(e=>e.setAttribute('class','fi '+c))}
+function step(e){H.forEach((h,n)=>{h.ox+=(h.tx-h.ox)*e;h.oy+=(h.ty-h.oy)*e;hg[n].setAttribute('transform','translate('+h.ox+','+h.oy+')')});
+ F.forEach(f=>{const h=H[f.h];if(!f.on){f.tx=f.hx+h.ox;f.ty=f.hy+h.oy}f.cx+=(f.tx-f.cx)*e;f.cy+=(f.ty-f.cy)*e;paint(f)})}
+const snap=()=>step(1);
+function lp(){step(.3);requestAnimationFrame(lp)}
+function press(k){
+ if(k.length!==1)return;const q=k.toUpperCase(),up=k!==k.toLowerCase()&&k===q,fi=q===' '?9:FM[q];if(fi===undefined)return;
+ const hit=[[fi,q]];if(up)hit.push([fi<4?7:0,fi<4?'SR':'SL']);
+ hit.forEach(a=>{const f=F[a[0]],kk=keys[a[1]],h=H[f.h];f.tx=kk.cx;f.ty=kk.cy;f.on=1;h.tx=(kk.cx-f.hx)*.35;h.ty=(kk.cy-f.hy)*.35;kk.g.classList.add('p');clearTimeout(f.to);
+  f.to=setTimeout(()=>{f.on=0;kk.g.classList.remove('p');if(!F.some(g=>g.on&&g.h===f.h))h.tx=h.ty=0;if(reduce)snap()},160)});
+ if(reduce)snap()}
+let nk=[],lastPb=-1;
+function nextKey(){nk.forEach(g=>g.classList.remove('nx'));nk=[];const o=$('nx');
+ if(done||pos>=text.length){o.textContent='';return}
+ const c0=text[pos],q=c0.toUpperCase(),fi=c0===' '?9:FM[q];if(fi===undefined){o.textContent='';return}
+ if(keys[q]){keys[q].g.classList.add('nx');nk.push(keys[q].g)}
+ o.textContent='Berikutnya: '+(c0===' '?'spasi':c0)+'  >  '+FN[fi]+(c0!==c0.toLowerCase()?' + shift':'')}
+$('kb').appendChild(svg);snap();if(!reduce)requestAnimationFrame(lp);
+const SK='ketiknusa:tampilan',FS=[0,20,24,28,32,36];let S={fs:0,th:'auto',fk:1,kb:1,mp:1};
+try{Object.assign(S,JSON.parse(localStorage.getItem(SK)||'{}'))}catch(e){}
+function applyS(){const r=document.documentElement;S.th==='auto'?r.removeAttribute('data-theme'):r.setAttribute('data-theme',S.th);
+ r.style.setProperty('--fs',S.fs?S.fs+'px':'clamp(18px,2.3vw,28px)');$('fsv').textContent=S.fs?S.fs+'px':'otomatis';
+ $('kbd').hidden=!S.kb;$('c').hidden=!S.mp;
+ document.querySelectorAll('#set [data-k]').forEach(b=>{if(b.dataset.k!=='fs')b.setAttribute('aria-pressed',String(S[b.dataset.k])===b.dataset.v)})}
+$('set').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,v=b.dataset.v;
+ if(k==='fs')S.fs=FS[Math.max(0,Math.min(FS.length-1,FS.indexOf(S.fs)+ +v))];else S[k]=k==='th'?v:+v;
+ try{localStorage.setItem(SK,JSON.stringify(S))}catch(x){}
+ applyS();draw(0);render()};
+applyS();
+addEventListener("resize",size);size();reset(false);reduce?draw(0):requestAnimationFrame(loop);
+</script><script>
+const actx=new (window.AudioContext||window.webkitAudioContext)();
+function typeClick(){
+ if(actx.state==='suspended') actx.resume();
+ const o=actx.createOscillator(),g=actx.createGain();
+ o.type='triangle'; o.frequency.value=620+Math.random()*180;
+ g.gain.setValueAtTime(0.035,actx.currentTime);
+ g.gain.exponentialRampToValueAtTime(0.0001,actx.currentTime+0.06);
+ o.connect(g); g.connect(actx.destination);
+ o.start(); o.stop(actx.currentTime+0.06);
+}
+window.addEventListener('keydown',e=>{ if(e.key.length===1||e.key==='Backspace'||e.key===' ') typeClick(); },true);
+</script>
+</body></html>
